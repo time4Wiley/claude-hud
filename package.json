@@ -10,13 +10,14 @@
     "commands/",
     ".claude-plugin/"
   ],
+  "packageManager": "pnpm@10.6.5",
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "test": "npm run build && node --test",
-    "test:coverage": "npm run build && c8 --reporter=text --reporter=lcov node --test",
-    "test:update-snapshots": "UPDATE_SNAPSHOTS=1 npm test",
-    "test:stdin": "npm run build && echo '{\"model\":{\"display_name\":\"Opus\"},\"context_window\":{\"current_usage\":{\"input_tokens\":45000},\"context_window_size\":200000},\"transcript_path\":\"/tmp/test.jsonl\"}' | node dist/index.js"
+    "test": "pnpm run build && node --test",
+    "test:coverage": "pnpm run build && c8 --reporter=text --reporter=lcov node --test",
+    "test:update-snapshots": "UPDATE_SNAPSHOTS=1 pnpm test",
+    "test:stdin": "pnpm run build && echo '{\"model\":{\"display_name\":\"Opus\"},\"context_window\":{\"current_usage\":{\"input_tokens\":45000},\"context_window_size\":200000},\"transcript_path\":\"/tmp/test.jsonl\"}' | node dist/index.js"
   },
   "keywords": [
     "claude-code",
